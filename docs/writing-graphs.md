@@ -4,7 +4,7 @@ How the graphs here are put together, and what each craft needs. Start from the 
 
 ## The file
 
-A graph is a PlumCraft workflow file (`docs/interface.md` and `crates/graph` in PlumCraft):
+A graph is a PlumCraft workflow file, saved as `.plum` (JSON inside; PlumCraft opens `.json` graphs too). See `docs/interface.md` and `crates/graph` in PlumCraft:
 
 ```json
 {
@@ -28,7 +28,7 @@ A graph is a PlumCraft workflow file (`docs/interface.md` and `crates/graph` in 
 - **Write Files takes files, not arrays or audio.** Encode first: `array.encode_image`, `audio.to_wav`.
 - **Inputs from files** use paths relative to the graph (`../../../assets/pictures/santa-rosa-plums.jpg`), so a graph and its assets move together. Prefer graphs that make their own inputs: noise, demo footage, a new workbook, notes.
 - **Give nodes titles** when the kind alone doesn't say what they're for: "Bed table", "Delete the white background".
-- **Tidy before you commit:** `scripts/graphs tidy graphs/…/your-graph.json`, then `scripts/graphs check`.
+- **Tidy before you commit:** `scripts/graphs tidy graphs/…/your-graph.plum`, then `scripts/graphs check`.
 
 ## What `check` catches
 

@@ -8,5 +8,6 @@ claude-debug/*
 # the home-server status graph stays local: private data
 assets/estate/
 scripts/estate-snapshot
+graphs/crossings/server-month.plum
 graphs/crossings/server-month.json
 docs/images/server-month.jpg

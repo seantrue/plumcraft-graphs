@@ -6,7 +6,7 @@
 #   scripts/graphs run   [GRAPH...] [--out DIR]     plumcraft-editor run; files go to DIR/<graph>/ (default: out), emptied first
 #   scripts/graphs tidy  [GRAPH...]                 plumcraft-editor tidy (Edit › Tidy, saved in place)
 #
-# GRAPH is a .json file or a folder of them (default: graphs). Every graph names its engines, so
+# GRAPH is a .plum (or .json) file or a folder of them (default: graphs). Every graph names its engines, so
 # no --engine is needed. The editor is $PLUMCRAFT_EDITOR, else plumcraft-editor on PATH, else the
 # installed app. `run` writes out/REPORT.md and exits 1 if any graph failed.
 #
@@ -43,7 +43,7 @@ duckdb="${PLUMCRAFT_DUCKDB:-$here/../plumcraft-duckdb/plumcraft-engine.toml}"
 [ -f "$duckdb" ] && [ ! -e "$HOME/.config/plumcraft/engines/duckdb.toml" ] && extra+=(--engine-manifest "$duckdb")
 
 graphs=()
-while IFS= read -r f; do graphs+=("$f"); done < <(find "${paths[@]}" -name '*.json' -type f -not -path '*/out/*' | sort)
+while IFS= read -r f; do graphs+=("$f"); done < <(find "${paths[@]}" \( -name '*.plum' -o -name '*.json' \) -type f -not -path '*/out/*' | sort)
 
 meta() { python3 -c 'import json,sys; g=json.load(open(sys.argv[1])); print(g.get("meta",{}).get("title","?") + "\t" + ",".join(g.get("engines",[])))' "$1"; }
 
@@ -62,7 +62,7 @@ case "$cmd" in
     printf '# Graph run\n\n| Graph | Result | Seconds | Files |\n|---|---|---|---|\n' > "$report"
     bad=0
     for g in "${graphs[@]}"; do
-      slug="$(basename "$g" .json)"
+      slug="$(basename "$g")"; slug="${slug%.plum}"; slug="${slug%.json}"
       echo "── ${g#$here/}  [$(meta "$g" | cut -f2)]"
       rm -rf "${out:?}/$slug"   # so the listing below shows only what this run wrote
       start=$(date +%s)
