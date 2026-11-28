@@ -49,7 +49,7 @@ You need PlumCraft and the craft apps each graph uses: `gridcraft-cli`, `vectorc
 **In the editor:** open a graph and press Run. The graph names its engines, so for example:
 
 ```sh
-plumcraft-editor graphs/crossings/garden-planner.json --engine gridcraft,cadcraft,vectorcraft
+plumcraft-editor graphs/crossings/garden-planner.plum --engine gridcraft,cadcraft,vectorcraft
 ```
 
 Its Write Files nodes write into `out/` beside the graph.
@@ -60,7 +60,7 @@ Its Write Files nodes write into `out/` beside the graph.
 scripts/graphs list                 # every graph, with its engines
 scripts/graphs check                # check every graph against the live catalogues
 scripts/graphs run                  # run every graph; files in out/<graph>/, a summary in out/REPORT.md
-scripts/graphs run graphs/crossings/broken-telephone.json
+scripts/graphs run graphs/crossings/broken-telephone.plum
 ```
 
 `scripts/graphs` wraps `plumcraft-editor check`, `run` and `tidy`. It uses `$PLUMCRAFT_EDITOR`, then `plumcraft-editor` on `PATH`, then the installed app.
